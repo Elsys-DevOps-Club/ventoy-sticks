@@ -19,6 +19,5 @@
     <hash type="sha-512">1253d45638afe243b09718a3573597693d5c1bc086ae5618f863148dd2b2b9afdf57557231fd8404e34d17612d1d3a1e4be17d2adb426dfb70e98ebf0bbfcc0c</hash>
     <url priority="1">https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64.iso</url>
     <url priority="2">https://ftp.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64.iso</url>
-    <url priority="3">https://archive.netbsd.org/pub/NetBSD-archive/NetBSD-11.1/images/NetBSD-11.1-amd64.iso</url>
   </file>
 </metalink>

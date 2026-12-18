@@ -41,8 +41,8 @@ visibility; the owner does that.
   Changing one without the other breaks the menu alignment.
 - Colors are the club palette only: `#0B1220 #326CE5 #FFFFFF #5B6577 #A9B4C7 #7FA6F2`.
 - Every `<file>` in `metalink/` has one sha-256/sha-512 hash and only URLs that serve that
-  exact file (aria2 downloads parts from all of them at once): official sources, plus the
-  archive path the project moves old releases to. Names are `<stick>/X.iso` or
+  exact file now (aria2 downloads parts from all of them at once, and prints an ERROR for
+  every URL that fails, even when another one works): official sources only. Names are `<stick>/X.iso` or
   `common/X.iso`; an archive is named after the ISO inside it (`X.iso.zip`, `X.iso.7z`).
 - ISO names must contain a `menu_class` key of their stick, and a stick's ISO count must fit
   the rows of its theme.
@@ -72,8 +72,11 @@ both README guides.
 - Regenerate fonts only when the font or a size changes:
   `grub2-mkfont -s 16 -o ventoy/theme/fonts/jbm-16.pf2 src/fonts/JetBrainsMono-Regular.ttf`
   (`grub-mkfont` on Debian/Ubuntu), same for 26.
-- Fedora, Debian, Rocky and NetBSD move retired releases; their archive URLs are already in
-  the metalink files and start answering once the release moves.
+- When `--dry-run` shows ERR for a retired release, either bump it or replace the URL with
+  the archive path: Debian `cdimage.debian.org/cdimage/archive/<ver>/`, Fedora
+  `archives.fedoraproject.org/pub/archive/fedora/linux/releases/<ver>/`, Rocky
+  `dl.rockylinux.org/vault/rocky/<ver>/`, NetBSD `archive.netbsd.org/pub/NetBSD-archive/NetBSD-<ver>/`.
+  Never add an archive URL before the release is actually there.
 
 ## Verify
 

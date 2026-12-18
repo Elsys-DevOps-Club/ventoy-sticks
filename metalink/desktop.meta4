@@ -4,8 +4,7 @@
     <identity>Fedora Workstation</identity>
     <version>45</version>
     <hash type="sha-256">68338c6bfe4f0d64151f2e47efe9f44a8855ad05b460e56b844fb3fa2c9a3beb</hash>
-    <url priority="1">https://download.fedoraproject.org/pub/fedora/linux/releases/45/Workstation/x86_64/iso/Fedora-Workstation-Live-45-1.4.x86_64.iso</url>
-    <url priority="2">https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/45/Workstation/x86_64/iso/Fedora-Workstation-Live-45-1.4.x86_64.iso</url>
+    <url>https://download.fedoraproject.org/pub/fedora/linux/releases/45/Workstation/x86_64/iso/Fedora-Workstation-Live-45-1.4.x86_64.iso</url>
   </file>
   <file name="desktop/linuxmint-22.3-cinnamon-64bit.iso">
     <identity>Linux Mint Cinnamon</identity>
