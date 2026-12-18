@@ -90,7 +90,9 @@ A new Ventoy version means both `ventoy-*.meta4` and the badge.
 
 ## Notes
 
-- Rows per theme: desktop and rescue 5, server and exotic 6, as drawn into the backgrounds.
+- Rows per theme: desktop and rescue 5, server 6, as drawn into the backgrounds; exotic
+  shows 3 and scrolls, with a 4px `#5B6577` thumb (`scroll_thumb_c.png`, transparent
+  `scroll_frame_c.png`), which GRUB draws only when there are more entries than rows.
 - `.pf2` and GRUB geometry come from Ventoy's GRUB 2.04 fork:
   `GRUB2/MOD_SRC/grub-2.04/grub-core/gfxmenu/gui_list.c` in `ventoy/Ventoy`.
 - Server's selected rack unit is #326CE5-blue; blue icons (Debian) blend into it.

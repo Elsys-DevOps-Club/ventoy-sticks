@@ -5,9 +5,9 @@ terminal-font: "JetBrains Mono Regular 16"
 
 + boot_menu {
   left = 136
-  top = 258
-  width = 904
-  height = 486
+  top = 381
+  width = 640
+  height = 240
   item_font = "JetBrains Mono Regular 26"
   selected_item_font = "JetBrains Mono Regular 26"
   item_color = "#A9B4C7"
@@ -19,5 +19,11 @@ terminal-font: "JetBrains Mono Regular 16"
   icon_height = 56
   item_icon_space = 24
   selected_item_pixmap_style = "select_*.png"
-  scrollbar = false
+  scrollbar = true
+  scrollbar_frame = "scroll_frame_*.png"
+  scrollbar_thumb = "scroll_thumb_*.png"
+  scrollbar_width = 4
+  scrollbar_slice = "center"
+  scrollbar_left_pad = 16
+  scrollbar_right_pad = 0
 }
