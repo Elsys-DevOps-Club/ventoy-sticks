@@ -1,6 +1,3 @@
-# TUES DevOps club — Ventoy theme "rescue"
-# Designed for gfxmode 1920x1080. Positions are in pixels and match background.png.
-
 title-text: ""
 desktop-image: "background.png"
 desktop-color: "#0B1220"
