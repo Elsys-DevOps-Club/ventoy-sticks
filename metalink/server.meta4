@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metalink xmlns="urn:ietf:params:xml:ns:metalink">
+  <file name="server/debian-13.8.0-amd64-netinst.iso">
+    <identity>Debian netinst</identity>
+    <version>13.8.0</version>
+    <hash type="sha-256">3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e</hash>
+    <url priority="1">https://cdimage.debian.org/debian-cd/13.8.0/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso</url>
+    <url priority="2">https://cdimage.debian.org/cdimage/archive/13.8.0/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso</url>
+  </file>
+  <file name="server/alpine-standard-3.25.1-x86_64.iso">
+    <identity>Alpine Standard</identity>
+    <version>3.25.1</version>
+    <hash type="sha-256">13057c3b790989a1a37a7543818545152a78d6eb7e90c8cbe7b48e98fc19fbc9</hash>
+    <url>https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-standard-3.25.1-x86_64.iso</url>
+  </file>
+  <file name="server/Rocky-10.3-x86_64-minimal.iso">
+    <identity>Rocky Linux minimal</identity>
+    <version>10.3</version>
+    <hash type="sha-256">878a3f92281d3eb91ca9d1a195794d47b5bce4e02a85f351c606709e98481cc4</hash>
+    <url priority="1">https://download.rockylinux.org/pub/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-minimal.iso</url>
+    <url priority="2">https://dl.rockylinux.org/vault/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-minimal.iso</url>
+  </file>
+</metalink>

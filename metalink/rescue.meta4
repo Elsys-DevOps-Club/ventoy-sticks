@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metalink xmlns="urn:ietf:params:xml:ns:metalink">
+  <file name="rescue/systemrescue-13.03-amd64.iso">
+    <identity>SystemRescue</identity>
+    <version>13.03</version>
+    <hash type="sha-256">b71b98ba6b92145524cb1a72206b9888a59861ad6fb05d127faf618ca0136891</hash>
+    <url>https://fastly-cdn.system-rescue.org/releases/13.03/systemrescue-13.03-amd64.iso</url>
+  </file>
+  <file name="rescue/memtest.iso.zip">
+    <identity>Memtest86+</identity>
+    <version>9.20</version>
+    <hash type="sha-256">a2565c81c1303fe46d30558ee406c45cf921f92a127cca3ed1ea54d2da89bfeb</hash>
+    <url>https://www.memtest.org/download/v9.20/mt86plus_9.20_x86_64.iso.zip</url>
+  </file>
+</metalink>

@@ -22,7 +22,7 @@
       "class": "sysrescue"
     },
     {
-      "key": "mt86plus",
+      "key": "memtest",
       "class": "memtest"
     },
     {

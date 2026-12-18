@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metalink xmlns="urn:ietf:params:xml:ns:metalink">
+  <file name="ventoy-1.1.19-windows.zip">
+    <identity>Ventoy</identity>
+    <version>1.1.19</version>
+    <hash type="sha-256">08c5b2ffabcb81da89eb24fc3607842cb58ada3ee67579f16682208aef685b00</hash>
+    <url>https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip</url>
+  </file>
+</metalink>
