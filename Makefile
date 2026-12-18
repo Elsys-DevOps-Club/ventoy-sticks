@@ -2,6 +2,7 @@
 # Needs: grub-mkfont (grub-common) or grub2-mkfont (grub2-tools).
 # Usage: make            -> all four sticks in build/
 #        make server     -> only build/server/ventoy
+#        make check      -> consistency of manifest, configs, themes, README
 #        make clean
 
 STICKS   := desktop server rescue exotic
@@ -14,7 +15,7 @@ rescue_ICONS  := 56
 exotic_ICONS  := 56
 server_ICONS  := 36
 
-.PHONY: all clean $(STICKS)
+.PHONY: all check clean $(STICKS)
 all: $(STICKS)
 
 build/fonts/jbm-%.pf2: $(FONT_TTF)
@@ -29,6 +30,9 @@ $(STICKS): %: $(foreach s,$(SIZES),build/fonts/jbm-$(s).pf2)
 	cp icons/$($*_ICONS)/*.png build/$*/ventoy/theme/$*/icons/
 	cp build/fonts/*.pf2 build/$*/ventoy/theme/fonts/
 	@echo "-> build/$*/ventoy: copy this directory to the root of the Ventoy partition"
+
+check:
+	scripts/check.sh
 
 clean:
 	rm -rf build
