@@ -14,8 +14,21 @@ visibility; the owner does that.
 
 - `ventoy/theme/` is copied 1:1 to `/ventoy/theme` on the stick; `sticks/<s>.json` becomes
   `/ventoy/ventoy.json`. There is no build step.
-- `metalink/` says what to download, `aria2.conf` how. `stick.sh` / `stick.bat` only pick
-  `.meta4` files, run `aria2c`, unpack, and copy to a stick.
+- `metalink/` says what to download, `aria2.conf` how. `stick.sh` / `stick.bat` pick
+  `.meta4` files, run `aria2c`, unpack, and, given a disk (`/dev/sdX`) or drive (`E:`),
+  install Ventoy if the disk has no `Ventoy` partition, then copy. A directory instead of
+  a disk only copies.
+- Install goes through Ventoy's own tools: `Ventoy2Disk.sh -i` (asks twice, refuses a disk
+  that already has Ventoy) and `Ventoy2Disk.exe VTOYCLI /I /Drive:E:` (no prompt of its
+  own, so `stick.bat` asks for `YES`; result in `cli_done.txt`, `0` is success, and
+  `log.txt` next to the exe). Both scripts refuse the disk the system runs from; never
+  pass `-I`/`/NoUSBCheck` or anything that skips Ventoy's checks.
+- Ventoy goes on with the defaults: MBR and Secure Boot support. MBR also boots UEFI and
+  some old BIOSes refuse GPT; no stick needs 2 TB. Never pass `-g`/`/GPT` or `-S`/`/NoSB`.
+  With Secure Boot, Ventoy's key is enrolled once per machine (README), after which Ventoy
+  boots every EFI file unchecked, so unsigned ISOs (Arch, NixOS, NetBSD) work too.
+- An ISO with no UEFI El Torito entry gets ` (BIOS)` at the end of its `menu_alias`
+  (now KolibriOS and FreeDOS). Check with `xorriso -indev X.iso -report_el_torito plain`.
 - `src/` holds the sources (SVG icons, TTF) of the generated PNG icons and `.pf2` fonts.
 - No CI and no Git LFS: binaries are plain git blobs, so a GitHub ZIP download works.
 - No explanatory comments in code, configs or metalink files; the README and this file
@@ -46,9 +59,19 @@ visibility; the owner does that.
   `common/X.iso`; an archive is named after the ISO inside it (`X.iso.zip`, `X.iso.7z`).
 - ISO names must contain a `menu_class` key of their stick, and a stick's ISO count must fit
   the rows of its theme.
-- The README names the Ventoy version in the badge and in both guides; both
-  `ventoy-*.meta4` pin the same version. Linux and Windows have separate README sections,
-  with placeholders (`<флашка>`, `<устройство>`, `<път-до-дяла>`, `<буква>`) instead of
+- Each `sticks/<s>.json` has `image_list` (a whitelist; Ventoy then sorts by its order: the
+  stick's own ISOs, then the common ones) and `menu_alias` with a readable name and version
+  for every ISO. Both use `/<ISO name>` exactly as in `metalink/`.
+- GRUB draws a row as `item_height` plus the pixmap borders around it, puts the icon right
+  after the left border, and fits `(height + item_spacing - 2*item_padding - top/bottom
+  borders) / (item_height + item_spacing)` rows. So: `item_padding = 0`, no top/bottom
+  slices, and slices exactly `item_height` tall. desktop/rescue/exotic have only
+  `select_w.png` (34px, the bar at x 4-7); server keeps its rack-unit `item_`/`select_`
+  `w`/`c`/`e` slices. Old slices left on a stick are picked up, so the scripts replace the
+  theme directory on copy.
+- The README names the Ventoy version only in the badge; both `ventoy-*.meta4` pin the
+  same version. Linux and Windows have separate README sections, one command each,
+  with placeholders (`<флашка>`, `<устройство>`, `<буква>`) instead of
   guessed values, and GitHub callouts for destructive or easy-to-miss steps.
 - `stick.sh` is POSIX sh and LF; `stick.bat` is CRLF (`.gitattributes`). Keep them thin:
   download behaviour belongs in `aria2.conf`, not in the scripts.
@@ -60,15 +83,17 @@ visibility; the owner does that.
    Take the hash from the project's official checksum file, never from a downloaded file.
 2. The new name must still contain the stick's `menu_class` key (case-sensitive substring).
 3. `./stick.sh <stick>` downloads and verifies it; `./stick.sh --dry-run` checks every URL.
-4. Update the stick sizes in the README table if they cross a stick size (4/8/16 GB).
+4. Update `image_list` and `menu_alias` in `sticks/<s>.json` (path and version).
+5. Update the stick sizes in the README table if they cross a stick size (4/8/16 GB).
 
-A new Ventoy version means both `ventoy-*.meta4`, the badge, and the `Ventoy2Disk` paths in
-both README guides.
+A new Ventoy version means both `ventoy-*.meta4` and the badge.
 
 ## Notes
 
-- Without `menu_alias` the Ventoy menu shows file names; adding it needs exact ISO paths.
-- Rows per theme: desktop and rescue 5, server and exotic 6.
+- Rows per theme: desktop and rescue 5, server and exotic 6, as drawn into the backgrounds.
+- `.pf2` and GRUB geometry come from Ventoy's GRUB 2.04 fork:
+  `GRUB2/MOD_SRC/grub-2.04/grub-core/gfxmenu/gui_list.c` in `ventoy/Ventoy`.
+- Server's selected rack unit is #326CE5-blue; blue icons (Debian) blend into it.
 - Regenerate fonts only when the font or a size changes:
   `grub2-mkfont -s 16 -o ventoy/theme/fonts/jbm-16.pf2 src/fonts/JetBrainsMono-Regular.ttf`
   (`grub-mkfont` on Debian/Ubuntu), same for 26.
