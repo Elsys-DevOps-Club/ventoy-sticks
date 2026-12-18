@@ -41,5 +41,39 @@
       "key": "FD14",
       "class": "freedos"
     }
+  ],
+  "image_list": [
+    "/archlinux-2026.12.01-x86_64.iso",
+    "/nixos-minimal-26.11.2936.d33083e70a19-x86_64-linux.iso",
+    "/NetBSD-11.1-amd64.iso",
+    "/kolibri.iso",
+    "/netboot.xyz.iso",
+    "/FD14LIVE.iso"
+  ],
+  "menu_alias": [
+    {
+      "image": "/archlinux-2026.12.01-x86_64.iso",
+      "alias": "Arch Linux 2026.12.01"
+    },
+    {
+      "image": "/nixos-minimal-26.11.2936.d33083e70a19-x86_64-linux.iso",
+      "alias": "NixOS 26.11 minimal"
+    },
+    {
+      "image": "/NetBSD-11.1-amd64.iso",
+      "alias": "NetBSD 11.1"
+    },
+    {
+      "image": "/kolibri.iso",
+      "alias": "KolibriOS (BIOS)"
+    },
+    {
+      "image": "/netboot.xyz.iso",
+      "alias": "netboot.xyz 3.0.3"
+    },
+    {
+      "image": "/FD14LIVE.iso",
+      "alias": "FreeDOS 1.4 (BIOS)"
+    }
   ]
 }

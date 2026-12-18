@@ -37,5 +37,34 @@
       "key": "FD14",
       "class": "freedos"
     }
+  ],
+  "image_list": [
+    "/Fedora-Workstation-Live-45-1.4.x86_64.iso",
+    "/linuxmint-22.3-cinnamon-64bit.iso",
+    "/kolibri.iso",
+    "/netboot.xyz.iso",
+    "/FD14LIVE.iso"
+  ],
+  "menu_alias": [
+    {
+      "image": "/Fedora-Workstation-Live-45-1.4.x86_64.iso",
+      "alias": "Fedora Workstation 45"
+    },
+    {
+      "image": "/linuxmint-22.3-cinnamon-64bit.iso",
+      "alias": "Linux Mint 22.3 Cinnamon"
+    },
+    {
+      "image": "/kolibri.iso",
+      "alias": "KolibriOS (BIOS)"
+    },
+    {
+      "image": "/netboot.xyz.iso",
+      "alias": "netboot.xyz 3.0.3"
+    },
+    {
+      "image": "/FD14LIVE.iso",
+      "alias": "FreeDOS 1.4 (BIOS)"
+    }
   ]
 }

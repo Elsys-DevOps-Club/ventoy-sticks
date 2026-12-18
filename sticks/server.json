@@ -41,5 +41,39 @@
       "key": "FD14",
       "class": "freedos"
     }
+  ],
+  "image_list": [
+    "/debian-13.8.0-amd64-netinst.iso",
+    "/alpine-standard-3.25.1-x86_64.iso",
+    "/Rocky-10.3-x86_64-minimal.iso",
+    "/kolibri.iso",
+    "/netboot.xyz.iso",
+    "/FD14LIVE.iso"
+  ],
+  "menu_alias": [
+    {
+      "image": "/debian-13.8.0-amd64-netinst.iso",
+      "alias": "Debian 13.8 netinst"
+    },
+    {
+      "image": "/alpine-standard-3.25.1-x86_64.iso",
+      "alias": "Alpine Linux 3.25.1"
+    },
+    {
+      "image": "/Rocky-10.3-x86_64-minimal.iso",
+      "alias": "Rocky Linux 10.3 minimal"
+    },
+    {
+      "image": "/kolibri.iso",
+      "alias": "KolibriOS (BIOS)"
+    },
+    {
+      "image": "/netboot.xyz.iso",
+      "alias": "netboot.xyz 3.0.3"
+    },
+    {
+      "image": "/FD14LIVE.iso",
+      "alias": "FreeDOS 1.4 (BIOS)"
+    }
   ]
 }

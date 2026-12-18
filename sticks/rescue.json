@@ -37,5 +37,34 @@
       "key": "FD14",
       "class": "freedos"
     }
+  ],
+  "image_list": [
+    "/systemrescue-13.03-amd64.iso",
+    "/memtest.iso",
+    "/kolibri.iso",
+    "/netboot.xyz.iso",
+    "/FD14LIVE.iso"
+  ],
+  "menu_alias": [
+    {
+      "image": "/systemrescue-13.03-amd64.iso",
+      "alias": "SystemRescue 13.03"
+    },
+    {
+      "image": "/memtest.iso",
+      "alias": "Memtest86+ 9.20"
+    },
+    {
+      "image": "/kolibri.iso",
+      "alias": "KolibriOS (BIOS)"
+    },
+    {
+      "image": "/netboot.xyz.iso",
+      "alias": "netboot.xyz 3.0.3"
+    },
+    {
+      "image": "/FD14LIVE.iso",
+      "alias": "FreeDOS 1.4 (BIOS)"
+    }
   ]
 }
