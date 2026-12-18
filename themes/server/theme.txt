@@ -1,0 +1,27 @@
+# TUES DevOps club — Ventoy theme "server"
+# Designed for gfxmode 1920x1080. Positions are in pixels and match background.png.
+
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#0B1220"
+terminal-font: "JetBrains Mono Regular 16"
+
++ boot_menu {
+  left = 399
+  top = 294
+  width = 1122
+  height = 552
+  item_font = "JetBrains Mono Regular 26"
+  selected_item_font = "JetBrains Mono Regular 26"
+  item_color = "#A9B4C7"
+  selected_item_color = "#FFFFFF"
+  item_height = 92
+  item_spacing = 0
+  item_padding = 106
+  icon_width = 36
+  icon_height = 36
+  item_icon_space = 28
+  item_pixmap_style = "item_*.png"
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
