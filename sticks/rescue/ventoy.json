@@ -1,0 +1,41 @@
+{
+  "control": [
+    {
+      "VTOY_DEFAULT_MENU_MODE": "0"
+    }
+  ],
+  "theme": {
+    "file": "/ventoy/theme/rescue/theme.txt",
+    "gfxmode": "1920x1080",
+    "display_mode": "GUI",
+    "fonts": [
+      "/ventoy/theme/fonts/jbm-16.pf2",
+      "/ventoy/theme/fonts/jbm-26.pf2"
+    ],
+    "ventoy_left": "93%",
+    "ventoy_top": "3%",
+    "ventoy_color": "#5B6577"
+  },
+  "menu_class": [
+    {
+      "key": "systemrescue",
+      "class": "sysrescue"
+    },
+    {
+      "key": "mt86plus",
+      "class": "memtest"
+    },
+    {
+      "key": "kolibri",
+      "class": "kolibri"
+    },
+    {
+      "key": "netboot.xyz",
+      "class": "netbootxyz"
+    },
+    {
+      "key": "FD14",
+      "class": "freedos"
+    }
+  ]
+}
