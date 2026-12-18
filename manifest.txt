@@ -1,0 +1,32 @@
+# Everything that goes on a stick besides the theme. Whitespace-separated, one row per file.
+# Read by scripts/fetch.sh and scripts/check.sh.
+#
+# id          short name for `scripts/fetch.sh <id>`
+# sticks      comma-separated, `all`, or `-` for the Ventoy installer itself
+# name        file name on the stick; must contain the stick's menu_class key
+# checksum    of the downloaded file (the archive, if it is one), `sha256:` or `sha512:`
+# url         pinned, versioned download
+# member      for .zip/.7z only: the ISO inside the archive, saved as `name`
+#
+# Bumping a version: change name, checksum and url together, then `make check`.
+
+# id        sticks    name                                                 checksum                                                                                                                                   url                                                                                                              member
+ventoy      -         ventoy-1.1.19                                        sha256:7eaa775fc5ecaef75ee81b5f0e98c976560db8e1d4032190ea8d70144da1e4a9                                                                    https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz
+
+fedora      desktop   Fedora-Workstation-Live-45-1.4.x86_64.iso            sha256:68338c6bfe4f0d64151f2e47efe9f44a8855ad05b460e56b844fb3fa2c9a3beb                                                                    https://download.fedoraproject.org/pub/fedora/linux/releases/45/Workstation/x86_64/iso/Fedora-Workstation-Live-45-1.4.x86_64.iso
+mint        desktop   linuxmint-22.3-cinnamon-64bit.iso                    sha256:a081ab202cfda17f6924128dbd2de8b63518ac0531bcfe3f1a1b88097c459bd4                                                                    https://mirrors.edge.kernel.org/linuxmint/stable/22.3/linuxmint-22.3-cinnamon-64bit.iso
+
+debian      server    debian-13.8.0-amd64-netinst.iso                      sha256:3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e                                                                    https://cdimage.debian.org/debian-cd/13.8.0/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso
+alpine      server    alpine-standard-3.25.1-x86_64.iso                    sha256:13057c3b790989a1a37a7543818545152a78d6eb7e90c8cbe7b48e98fc19fbc9                                                                    https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-standard-3.25.1-x86_64.iso
+rocky       server    Rocky-10.3-x86_64-minimal.iso                        sha256:878a3f92281d3eb91ca9d1a195794d47b5bce4e02a85f351c606709e98481cc4                                                                    https://download.rockylinux.org/pub/rocky/10.3/isos/x86_64/Rocky-10.3-x86_64-minimal.iso
+
+sysrescue   rescue    systemrescue-13.03-amd64.iso                         sha256:b71b98ba6b92145524cb1a72206b9888a59861ad6fb05d127faf618ca0136891                                                                    https://fastly-cdn.system-rescue.org/releases/13.03/systemrescue-13.03-amd64.iso
+memtest     rescue    mt86plus_9.20_x86_64.iso                             sha256:a2565c81c1303fe46d30558ee406c45cf921f92a127cca3ed1ea54d2da89bfeb                                                                    https://www.memtest.org/download/v9.20/mt86plus_9.20_x86_64.iso.zip                                              memtest.iso
+
+arch        exotic    archlinux-2026.12.01-x86_64.iso                      sha256:f8afaefe7db7f33017f6b510526f565867b4482977c68e8b2d3b6471f274f468                                                                    https://archive.archlinux.org/iso/2026.12.01/archlinux-2026.12.01-x86_64.iso
+nixos       exotic    nixos-minimal-26.11.2936.d33083e70a19-x86_64-linux.iso sha256:ebc594da24955dc96c7caa236c06f639f32a4158a95d8c426d5703b7fb063cd4                                                                  https://releases.nixos.org/nixos/26.11/nixos-26.11.2936.d33083e70a19/nixos-minimal-26.11.2936.d33083e70a19-x86_64-linux.iso
+netbsd      exotic    NetBSD-11.1-amd64.iso                                sha512:1253d45638afe243b09718a3573597693d5c1bc086ae5618f863148dd2b2b9afdf57557231fd8404e34d17612d1d3a1e4be17d2adb426dfb70e98ebf0bbfcc0c    https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64.iso
+
+kolibri     all       kolibrios-0.7.7.0+8930.iso                           sha256:cb3bb6194ef251e3a503ace397cfaead15c9a02cb7db51e4acbd58a0800751ef                                                                    https://builds.kolibrios.org/en_US/history/kolibrios-0.7.7.0%2B8930-d50642c-iso.7z                               kolibri.iso
+netbootxyz  all       netboot.xyz.iso                                      sha256:2206b05c1c7a8ec7a7a4356dd5f811e19c8081d7d5e2bc856f1f3f4059c5fed1                                                                    https://github.com/netbootxyz/netboot.xyz/releases/download/3.0.3/netboot.xyz.iso
+freedos     all       FD14LIVE.iso                                         sha256:2020ff6bb681967fd6eff8f51ad2e5cd5ab4421165948cef4246e4f7fcaf6339                                                                    https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions/1.4/FD14-LiveCD.zip                       FD14LIVE.iso
