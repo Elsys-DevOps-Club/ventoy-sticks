@@ -48,8 +48,14 @@ description; the owner does that. The README opens with what the description pro
 ## Invariants
 
 - `downloads/` is never committed, nor are ISOs.
-- `LICENSE` is MIT for the repo; the README's license table lists every third-party asset
-  and the club's own marks, which are excluded. Adding an asset means adding a row.
+- Licensing follows REUSE: `REUSE.toml` says which file is under what, `LICENSES/` holds the
+  texts, `reuse lint` must pass. No per-file headers. The default is MIT; a third-party asset
+  gets its own annotation with the upstream copyright and a license checked at the source,
+  and so does every background or screenshot it is drawn into. In `REUSE.toml` the last
+  matching annotation wins. Only the club's logo is reserved
+  (`LicenseRef-Elsys-DevOps-Club`); the designs are free and the README encourages variants. The root `LICENSE` stays for GitHub's license detection.
+- The netboot.xyz logo is Apache-2.0 (same logo in their `webapp` repo). SystemRescue states
+  no license for its logo, hence `LicenseRef-SystemRescue-Logo`.
 - `.pf2` files are committed and generated from `src/fonts/` only when the font or a size
   changes (`grub2-mkfont -s <size>`; output is deterministic). The OFL text sits next to them
   because it travels to the stick with the fonts.
@@ -124,6 +130,6 @@ A new Ventoy version means both `ventoy-*.meta4` and the badge.
 ## Verify
 
 Every `sticks/*.json` parses, its paths exist under `ventoy/`, and its `menu_class` keys
-match the ISO names in `metalink/common.meta4` and `metalink/<s>.meta4`. After touching
+match the ISO names in `metalink/common.meta4` and `metalink/<s>.meta4`. `reuse lint` passes. After touching
 `metalink/`, `aria2.conf` or the scripts, run `./stick.sh --dry-run` and download at least
 the changed sticks. `stick.bat` cannot run here; say so when it changes.

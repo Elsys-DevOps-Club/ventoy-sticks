@@ -161,15 +161,15 @@ UEFI, може и да не я стартира изобщо.
 
 ## Лиценз
 
-[MIT](LICENSE), без чуждите материали по-долу и без надписа и логото на DevOps
-клуба, които са на клуба, всички права запазени.
+Всичко, направено тук, е под [MIT](LICENSE), включително дизайните. Ползвайте ги колкото
+искате, а още по-добре си направете свой вариант: всяка тема е една картинка и един текстов
+файл в [`ventoy/theme`](ventoy/theme). Единственото запазено е логото на DevOps клуба, затова
+във вашия вариант сложете свое.
 
-| Какво | Лиценз |
-|---|---|
-| JetBrains Mono, шрифтът на менюто и текста във фоновете | SIL OFL 1.1, копие до шрифта |
-| Space Grotesk, заглавията във фоновете | SIL OFL 1.1 |
-| Simple Icons, иконките на дистрибуциите | CC0 1.0; марките са на съответните проекти |
-| Tabler Icons, иконката на Memtest86+ | MIT |
-| Material Design Icons, иконките във фона на exotic | Apache 2.0 |
-| Логото на netboot.xyz, прецветено | от `netbootxyz/netboot.xyz-docs`, лиценз не е посочен |
-| Логото на SystemRescue | марка на проекта |
+Чуждите материали остават под своите лицензи: шрифтът
+[JetBrains Mono](https://www.jetbrains.com/lp/mono/), иконките от
+[Simple Icons](https://simpleicons.org), [Tabler Icons](https://tabler.io/icons) и
+[Material Design Icons](https://pictogrammers.com/library/mdi/) и логата на netboot.xyz и
+SystemRescue. Иконките и логата са прецветени, а марките са на съответните проекти. Кой файл
+под какъв лиценз е, пише в [`REUSE.toml`](REUSE.toml) по стандарта
+[REUSE](https://reuse.software), а самите текстове са в [`LICENSES`](LICENSES).

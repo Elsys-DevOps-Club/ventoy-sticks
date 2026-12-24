@@ -1,0 +1,123 @@
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Elsys DevOps Club"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "src/fonts/**",
+  "ventoy/theme/fonts/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = [
+  "src/icons/alpine.svg",
+  "ventoy/theme/*/icons/alpine.png",
+  "src/icons/arch.svg",
+  "ventoy/theme/*/icons/arch.png",
+  "src/icons/debian.svg",
+  "ventoy/theme/*/icons/debian.png",
+  "src/icons/fedora.svg",
+  "ventoy/theme/*/icons/fedora.png",
+  "src/icons/mint.svg",
+  "ventoy/theme/*/icons/mint.png",
+  "src/icons/netbsd.svg",
+  "ventoy/theme/*/icons/netbsd.png",
+  "src/icons/nixos.svg",
+  "ventoy/theme/*/icons/nixos.png",
+  "src/icons/rocky.svg",
+  "ventoy/theme/*/icons/rocky.png",
+]
+SPDX-FileCopyrightText = "Simple Icons contributors (https://simpleicons.org)"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = [
+  "src/icons/memtest.svg",
+  "ventoy/theme/*/icons/memtest.png",
+]
+SPDX-FileCopyrightText = "2020-2026 Paweł Kuna (https://tabler.io/icons)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "src/icons/netbootxyz.svg",
+  "ventoy/theme/*/icons/netbootxyz.png",
+]
+SPDX-FileCopyrightText = "netboot.xyz (https://netboot.xyz)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "src/icons/sysrescue.svg",
+  "ventoy/theme/*/icons/sysrescue.png",
+]
+SPDX-FileCopyrightText = "SystemRescue (https://www.system-rescue.org)"
+SPDX-License-Identifier = "LicenseRef-SystemRescue-Logo"
+
+[[annotations]]
+path = [
+  "ventoy/theme/server/background.png",
+  "ventoy/theme/rescue/background.png",
+]
+SPDX-FileCopyrightText = "2026 Elsys DevOps Club"
+SPDX-License-Identifier = "MIT AND LicenseRef-Elsys-DevOps-Club"
+
+[[annotations]]
+path = "ventoy/theme/desktop/background.png"
+SPDX-FileCopyrightText = [
+  "2026 Elsys DevOps Club",
+  "2020-2026 Paweł Kuna (https://tabler.io/icons)",
+]
+SPDX-License-Identifier = "MIT AND LicenseRef-Elsys-DevOps-Club"
+
+[[annotations]]
+path = "ventoy/theme/exotic/background.png"
+SPDX-FileCopyrightText = [
+  "2026 Elsys DevOps Club",
+  "Pictogrammers (https://pictogrammers.com)",
+]
+SPDX-License-Identifier = "MIT AND Apache-2.0 AND LicenseRef-Elsys-DevOps-Club"
+
+[[annotations]]
+path = "screenshots/desktop.png"
+SPDX-FileCopyrightText = [
+  "2026 Elsys DevOps Club",
+  "2020-2026 Paweł Kuna (https://tabler.io/icons)",
+  "Simple Icons contributors (https://simpleicons.org)",
+  "netboot.xyz (https://netboot.xyz)",
+]
+SPDX-License-Identifier = "MIT AND CC0-1.0 AND Apache-2.0 AND LicenseRef-Elsys-DevOps-Club"
+
+[[annotations]]
+path = "screenshots/server.png"
+SPDX-FileCopyrightText = [
+  "2026 Elsys DevOps Club",
+  "Simple Icons contributors (https://simpleicons.org)",
+  "netboot.xyz (https://netboot.xyz)",
+]
+SPDX-License-Identifier = "MIT AND CC0-1.0 AND Apache-2.0 AND LicenseRef-Elsys-DevOps-Club"
+
+[[annotations]]
+path = "screenshots/rescue.png"
+SPDX-FileCopyrightText = [
+  "2026 Elsys DevOps Club",
+  "2020-2026 Paweł Kuna (https://tabler.io/icons)",
+  "netboot.xyz (https://netboot.xyz)",
+  "SystemRescue (https://www.system-rescue.org)",
+]
+SPDX-License-Identifier = "MIT AND Apache-2.0 AND LicenseRef-Elsys-DevOps-Club AND LicenseRef-SystemRescue-Logo"
+
+[[annotations]]
+path = "screenshots/exotic.png"
+SPDX-FileCopyrightText = [
+  "2026 Elsys DevOps Club",
+  "Pictogrammers (https://pictogrammers.com)",
+  "Simple Icons contributors (https://simpleicons.org)",
+]
+SPDX-License-Identifier = "MIT AND CC0-1.0 AND Apache-2.0 AND LicenseRef-Elsys-DevOps-Club"

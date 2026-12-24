@@ -1,0 +1,5 @@
+The SystemRescue logo belongs to the SystemRescue project
+(https://www.system-rescue.org). The project does not state a license for it.
+
+It is used here, recolored, only to identify SystemRescue in the boot menu.
+This repository grants no rights to it.

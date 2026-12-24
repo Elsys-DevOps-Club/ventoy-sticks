@@ -1,0 +1,8 @@
+Copyright (c) 2026 Elsys DevOps Club. All rights reserved.
+
+This applies only to the logo of the TUES DevOps club, including where it
+appears in the theme backgrounds and screenshots of this repository.
+
+The designs themselves are not reserved: apart from the logo, they are under
+the licenses listed for each file in REUSE.toml. Variants are welcome, with
+your own logo in place of the club's.
