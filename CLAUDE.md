@@ -53,7 +53,8 @@ description; the owner does that. The README opens with what the description pro
   gets its own annotation with the upstream copyright and a license checked at the source,
   and so does every background or screenshot it is drawn into. In `REUSE.toml` the last
   matching annotation wins. Only the club's logo is reserved
-  (`LicenseRef-Elsys-DevOps-Club`); the designs are free and the README encourages variants. The root `LICENSE` stays for GitHub's license detection.
+  (`LicenseRef-Elsys-DevOps-Club`); the designs are free and the README encourages variants.
+  The root `LICENSE` stays for GitHub's license detection.
 - The netboot.xyz logo is Apache-2.0 (same logo in their `webapp` repo). SystemRescue states
   no license for its logo, hence `LicenseRef-SystemRescue-Logo`.
 - `.pf2` files are committed and generated from `src/fonts/` only when the font or a size
