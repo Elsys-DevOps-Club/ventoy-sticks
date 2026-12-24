@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 
 die() { echo "stick: $*" >&2; exit 1; }
 names() { sed -n 's/.*<file name="\([^"]*\)".*/\1/p' "metalink/$1.meta4"; }
-iso() { case $1 in *.zip | *.7z) echo "downloads/${1%.*}" ;; *) echo "downloads/$1" ;; esac; }
+iso() { case $1 in *.zip) echo "downloads/${1%.*}" ;; *) echo "downloads/$1" ;; esac; }
 
 dry= dest= disk= sticks=
 for a; do
@@ -53,8 +53,6 @@ for s in common $sticks; do
 		case $a in
 		*.zip) command -v unzip >/dev/null || die "unzip not found"
 			unzip -p "$a" "${i##*/}" >"$i.part" ;;
-		*.7z) command -v 7z >/dev/null || die "7z not found (package 7zip or p7zip)"
-			7z e -so "$a" "${i##*/}" >"$i.part" ;;
 		esac
 		[ -s "$i.part" ] || die "${i##*/} not found in $a"
 		mv "$i.part" "$i"

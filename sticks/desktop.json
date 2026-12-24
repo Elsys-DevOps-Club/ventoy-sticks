@@ -26,24 +26,14 @@
       "class": "mint"
     },
     {
-      "key": "kolibri",
-      "class": "kolibri"
-    },
-    {
       "key": "netboot.xyz",
       "class": "netbootxyz"
-    },
-    {
-      "key": "FD14",
-      "class": "freedos"
     }
   ],
   "image_list": [
     "/Fedora-Workstation-Live-45-1.4.x86_64.iso",
     "/linuxmint-22.3-cinnamon-64bit.iso",
-    "/kolibri.iso",
-    "/netboot.xyz.iso",
-    "/FD14LIVE.iso"
+    "/netboot.xyz.iso"
   ],
   "menu_alias": [
     {
@@ -55,16 +45,8 @@
       "alias": "Linux Mint 22.3 Cinnamon"
     },
     {
-      "image": "/kolibri.iso",
-      "alias": "KolibriOS (BIOS)"
-    },
-    {
       "image": "/netboot.xyz.iso",
       "alias": "netboot.xyz 3.0.3"
-    },
-    {
-      "image": "/FD14LIVE.iso",
-      "alias": "FreeDOS 1.4 (BIOS)"
     }
   ]
 }

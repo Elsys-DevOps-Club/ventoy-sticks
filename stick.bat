@@ -89,9 +89,6 @@ if errorlevel 1 (
 )
 if defined dry exit /b 0
 
-set "sevenzip=7z"
-if exist "%ProgramFiles%\7-Zip\7z.exe" set "sevenzip=%ProgramFiles%\7-Zip\7z.exe"
-
 for /f tokens^=2^ delims^=^" %%n in ('findstr /c:"<file name=" metalink\ventoy-windows.meta4') do (
   tar -xf "downloads\%%n" -C downloads || (
     echo stick: cannot unpack %%n
@@ -176,12 +173,11 @@ for %%f in ("%file%") do (
   set "inner=%%~nf"
   set "dir=%%~dpf"
 )
-if /i not "%ext%"==".zip" if /i not "%ext%"==".7z" exit /b 0
+if /i not "%ext%"==".zip" exit /b 0
 set "dir=%dir:~0,-1%"
 echo unpack %inner%
 tar -xf "%file%" -C "%dir%" "%inner%" 2>nul && exit /b 0
-"%sevenzip%" e -y -o"%dir%" "%file%" "%inner%" >nul 2>nul && exit /b 0
-echo stick: cannot unpack %file%. Install 7-Zip: winget install 7zip.7zip
+echo stick: cannot unpack %file%
 exit /b 1
 
 :copyiso

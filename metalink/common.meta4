@@ -1,22 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <metalink xmlns="urn:ietf:params:xml:ns:metalink">
-  <file name="common/kolibri.iso.7z">
-    <identity>KolibriOS</identity>
-    <version>0.7.7.0+8930</version>
-    <hash type="sha-256">cb3bb6194ef251e3a503ace397cfaead15c9a02cb7db51e4acbd58a0800751ef</hash>
-    <url>https://builds.kolibrios.org/en_US/history/kolibrios-0.7.7.0%2B8930-d50642c-iso.7z</url>
-  </file>
   <file name="common/netboot.xyz.iso">
     <identity>netboot.xyz</identity>
     <version>3.0.3</version>
     <hash type="sha-256">2206b05c1c7a8ec7a7a4356dd5f811e19c8081d7d5e2bc856f1f3f4059c5fed1</hash>
     <url>https://github.com/netbootxyz/netboot.xyz/releases/download/3.0.3/netboot.xyz.iso</url>
-  </file>
-  <file name="common/FD14LIVE.iso.zip">
-    <identity>FreeDOS</identity>
-    <version>1.4</version>
-    <hash type="sha-256">2020ff6bb681967fd6eff8f51ad2e5cd5ab4421165948cef4246e4f7fcaf6339</hash>
-    <url priority="1">https://download.freedos.org/1.4/FD14-LiveCD.zip</url>
-    <url priority="2">https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions/1.4/FD14-LiveCD.zip</url>
   </file>
 </metalink>
