@@ -121,7 +121,7 @@ if not defined dest (
     exit /b 1
   )
   if exist "%ventoy%\cli_done.txt" del "%ventoy%\cli_done.txt"
-  start "" /wait /d "%cd%\%ventoy%" "%cd%\%ventoy%\Ventoy2Disk.exe" VTOYCLI /I /Drive:!drv! || (
+  start "" /wait /d "%cd%\%ventoy%" "%cd%\%ventoy%\Ventoy2Disk.exe" VTOYCLI /I /Drive:!drv! /GPT || (
     echo stick: Ventoy2Disk did not start
     exit /b 1
   )

@@ -32,6 +32,8 @@ if [ -n "$disk" ]; then
 	if lsblk -lno MOUNTPOINTS "$disk" | grep -qxE '/|/boot(/efi)?|/home|/usr|/var|\[SWAP\]'; then
 		die "$disk holds this system's own filesystems"
 	fi
+	command -v parted >/dev/null || PATH=$PATH:/usr/sbin:/sbin
+	command -v parted >/dev/null || die "parted not found (package parted)"
 fi
 
 command -v aria2c >/dev/null || die "aria2c not found (package aria2)"
@@ -72,7 +74,7 @@ if [ -n "$disk" ]; then
 		echo
 		lsblk -dno NAME,SIZE,TRAN,MODEL "$disk"
 		echo "Ventoy will be installed on $disk. Everything on it is erased."
-		sudo sh "$ventoy/Ventoy2Disk.sh" -i "$disk" || die "Ventoy was not installed"
+		sudo sh "$ventoy/Ventoy2Disk.sh" -i -g "$disk" || die "Ventoy was not installed"
 		command -v udevadm >/dev/null && udevadm settle
 		sleep 2
 	fi
