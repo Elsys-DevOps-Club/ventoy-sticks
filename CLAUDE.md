@@ -7,8 +7,8 @@ the README is a user guide only, technical detail lives here.
 Prose in the README is Bulgarian and impersonal: headings like "Как се прави флашка", never
 addressing the reader with "ти". Commit subjects, identifiers and code comments are English.
 
-The remote is `Elsys-DevOps-Club/ventoy-sticks`, private for now. Do not change its
-visibility; the owner does that.
+The remote is `Elsys-DevOps-Club/ventoy-sticks`, public. Do not change its visibility or
+description; the owner does that. The README opens with what the description promises.
 
 ## Layout
 
@@ -18,17 +18,20 @@ visibility; the owner does that.
   `.meta4` files, run `aria2c`, unpack, and, given a disk (`/dev/sdX`) or drive (`E:`),
   install Ventoy if the disk has no `Ventoy` partition, then copy. A directory instead of
   a disk only copies.
-- Install goes through Ventoy's own tools: `Ventoy2Disk.sh -i` (asks twice, refuses a disk
-  that already has Ventoy) and `Ventoy2Disk.exe VTOYCLI /I /Drive:E:` (no prompt of its
-  own, so `stick.bat` asks for `YES`; result in `cli_done.txt`, `0` is success, and
+- Install goes through Ventoy's own tools: `Ventoy2Disk.sh -i -g` (needs `parted`, asks
+  twice, refuses a disk that already has Ventoy) and
+  `Ventoy2Disk.exe VTOYCLI /I /Drive:E: /GPT` (no prompt of its own, so `stick.bat` asks for `YES`; result in `cli_done.txt`, `0` is success, and
   `log.txt` next to the exe). Both scripts refuse the disk the system runs from; never
   pass `-I`/`/NoUSBCheck` or anything that skips Ventoy's checks.
-- Ventoy goes on with the defaults: MBR and Secure Boot support. MBR also boots UEFI and
-  some old BIOSes refuse GPT; no stick needs 2 TB. Never pass `-g`/`/GPT` or `-S`/`/NoSB`.
+- Ventoy goes on with GPT and Secure Boot support. The sticks target UEFI, and per Ventoy's
+  docs (`doc_mbr_vs_gpt.html`) GPT has no compatibility issues there, while some UEFI
+  firmware ignores MBR disks. The price is some Legacy BIOS machines that refuse GPT.
+  Never drop `-g`/`/GPT` or pass `-S`/`/NoSB`. The style is set only at install, so sticks
+  made earlier stay MBR until reinstalled.
   With Secure Boot, Ventoy's key is enrolled once per machine (README), after which Ventoy
   boots every EFI file unchecked, so unsigned ISOs (Arch, NixOS, NetBSD) work too.
-- An ISO with no UEFI El Torito entry gets ` (BIOS)` at the end of its `menu_alias`
-  (now KolibriOS and FreeDOS). Check with `xorriso -indev X.iso -report_el_torito plain`.
+- Every ISO must have a UEFI El Torito entry; BIOS-only systems (KolibriOS, FreeDOS) do
+  not go on a stick. Check with `xorriso -indev X.iso -report_el_torito plain`.
 - `src/` holds the sources (SVG icons, TTF) of the generated PNG icons and `.pf2` fonts.
 - No CI and no Git LFS: binaries are plain git blobs, so a GitHub ZIP download works.
 - No explanatory comments in code, configs or metalink files; the README and this file
@@ -56,7 +59,7 @@ visibility; the owner does that.
 - Every `<file>` in `metalink/` has one sha-256/sha-512 hash and only URLs that serve that
   exact file now (aria2 downloads parts from all of them at once, and prints an ERROR for
   every URL that fails, even when another one works): official sources only. Names are `<stick>/X.iso` or
-  `common/X.iso`; an archive is named after the ISO inside it (`X.iso.zip`, `X.iso.7z`).
+  `common/X.iso`; an archive is named after the ISO inside it (`X.iso.zip`).
 - ISO names must contain a `menu_class` key of their stick, and a stick's ISO count must fit
   the rows of its theme.
 - Each `sticks/<s>.json` has `image_list` (a whitelist; Ventoy then sorts by its order: the
@@ -69,6 +72,10 @@ visibility; the owner does that.
   `select_w.png` (34px, the bar at x 4-7); server keeps its rack-unit `item_`/`select_`
   `w`/`c`/`e` slices. Old slices left on a stick are picked up, so the scripts replace the
   theme directory on copy.
+- In the README every stick is an h3, `` `<stick>`: <what it is about> ``, followed by short
+  flowing prose: what is on
+  it, with a link to each distribution, and what it needs. The stick size is part of a
+  sentence, never a table or a spec line.
 - The README names the Ventoy version only in the badge; both `ventoy-*.meta4` pin the
   same version. Linux and Windows have separate README sections, one command each,
   with placeholders (`<флашка>`, `<устройство>`, `<буква>`) instead of
@@ -84,7 +91,7 @@ visibility; the owner does that.
 2. The new name must still contain the stick's `menu_class` key (case-sensitive substring).
 3. `./stick.sh <stick>` downloads and verifies it; `./stick.sh --dry-run` checks every URL.
 4. Update `image_list` and `menu_alias` in `sticks/<s>.json` (path and version).
-5. Update the stick sizes in the README table if they cross a stick size (4/8/16 GB).
+5. Update the stick sizes in the README prose if they cross a stick size (4/8/16 GB).
 
 A new Ventoy version means both `ventoy-*.meta4` and the badge.
 
@@ -93,6 +100,7 @@ A new Ventoy version means both `ventoy-*.meta4` and the badge.
 - Rows per theme: desktop and rescue 5, server 6, as drawn into the backgrounds; exotic
   shows 3 and scrolls, with a 4px `#5B6577` thumb (`scroll_thumb_c.png`, transparent
   `scroll_frame_c.png`), which GRUB draws only when there are more entries than rows.
+  The 3 rows are deliberate, for the balance of the picture; do not add a fourth.
 - `.pf2` and GRUB geometry come from Ventoy's GRUB 2.04 fork:
   `GRUB2/MOD_SRC/grub-2.04/grub-core/gfxmenu/gui_list.c` in `ventoy/Ventoy`.
 - Server's selected rack unit is #326CE5-blue; blue icons (Debian) blend into it.

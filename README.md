@@ -3,30 +3,61 @@
 [![Ventoy](https://img.shields.io/badge/Ventoy-1.1.19-0E4F90)](https://github.com/ventoy/Ventoy/releases/tag/v1.1.19)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-Готови флашки с [Ventoy](https://www.ventoy.net) и подбрани Linux дистрибуции.
+Начало с Linux: флашка с няколко дистрибуции, която се прави с една команда.
 
-Ventoy държи много ISO-та на една флашка и при boot показва меню, от което се
-избира кое да тръгне. Така различни дистрибуции могат да се пробват една след друга, без флашката да се записва наново.
+[Ventoy](https://www.ventoy.net) държи много ISO-та на една флашка и при стартиране
+показва меню, от което се избира кое да тръгне. Така дистрибуциите се пробват една след
+друга, без флашката да се записва наново.
 
-| Флашка | Какво има | Размер на флашка |
-|---|---|---|
-| `desktop` | Fedora Workstation, Linux Mint | 8 GB |
-| `server` | Debian, Alpine, Rocky Linux | 4 GB |
-| `rescue` | SystemRescue, Memtest86+ | 4 GB |
-| `exotic` | Arch Linux, NixOS, NetBSD | 8 GB |
+## Флашките
 
-На всяка има още KolibriOS, netboot.xyz и FreeDOS. Всеки файл се сваля от
-официалния си източник и се проверява по hash.
+Флашките са четири, всяка със своя тема. На всяка има и [netboot.xyz](https://netboot.xyz):
+меню, което сваля и пуска още много дистрибуции направо от интернет, стига компютърът да
+е свързан с кабел. Всичко се тегли от официалните източници и се проверява по hash.
+Името на избраната флашка се пише в командите по-долу на мястото на `<флашка>`.
 
-В командите по-долу `<флашка>` е едно от `desktop`, `server`, `rescue` и `exotic`.
+### `desktop`: Linux за всеки ден
+
+Най-доброто място за първа среща с Linux. [Fedora Workstation](https://fedoraproject.org/workstation/)
+идва с GNOME и бързо стига до новите версии на всичко, а [Linux Mint](https://linuxmint.com)
+подрежда екрана така, че след Windows почти няма какво да се учи наново. И двете тръгват
+направо от флашката и могат да се разгледат на спокойствие, преди каквото и да е да се
+инсталира. Заедно се събират на флашка от 8 GB.
+
+### `server`: Linux без работен плот
+
+Системите, върху които работят сървърите, и добър повод да се свикне с терминала.
+[Debian](https://www.debian.org) е известен със стабилността си и е основата на Ubuntu,
+[Alpine Linux](https://alpinelinux.org) е съвсем малък и се среща най-често в контейнери, а
+[Rocky Linux](https://rockylinux.org) следва Red Hat Enterprise Linux, но е безплатен. Alpine
+тръгва и направо от флашката. Debian и Rocky първо се инсталират, затова е добре да има
+свободен компютър или диск, а за Debian и интернет. За трите стига флашка от 4 GB.
+
+### `rescue`: когато компютърът не тръгва
+
+Флашка, която стои в чекмеджето, докато не потрябва.
+[SystemRescue](https://www.system-rescue.org) стартира отделен Linux с инструменти за дискове
+и дялове, с който могат да се извадят файловете от система, която вече не зарежда.
+[Memtest86+](https://www.memtest.org) проверява паметта, когато компютърът забива без видима
+причина. Двете заемат толкова малко, че вършат работа и на стара флашка от 2 GB.
+
+### `exotic`: за любопитните
+
+За след първата дистрибуция, когато стане интересно как е направена.
+[Arch Linux](https://archlinux.org) се сглобява на ръка, команда по команда, а
+[NixOS](https://nixos.org) описва цялата система в конфигурация, от която тя може да се
+построи отново. [NetBSD](https://www.netbsd.org) дори не е Linux, а друг наследник на Unix,
+прочут с това, че е тръгвал и на тостер. И трите започват в текстов режим, затова помага
+документацията да е отворена на друг екран. Нужна е флашка от 8 GB, защото на 4 GB вече е
+тясно.
 
 ## Linux
 
-Нужни са `git`, `aria2`, `unzip` и `7z`:
+Нужни са `git`, `aria2`, `unzip` и `parted`:
 
 ```sh
-sudo dnf install git aria2 unzip 7zip      # Fedora
-sudo apt install git aria2 unzip 7zip      # Debian, Ubuntu
+sudo dnf install git aria2 unzip parted      # Fedora
+sudo apt install git aria2 unzip parted      # Debian, Ubuntu
 ```
 
 Флашката се включва и се намира в списъка:
@@ -75,10 +106,6 @@ cd ventoy-sticks
 > името и размера на устройството и продължава само след `YES`. Windows иска
 > разрешение за `Ventoy2Disk.exe`.
 
-> [!NOTE]
-> Архивите се отварят с вградения в Windows `tar`. Ако той не се справи с `.7z`,
-> `stick.bat` казва това и е нужен 7-Zip: `winget install 7zip.7zip`.
-
 Флашката е готова, след като `stick.bat` изпише `done`.
 
 ## Стартиране
@@ -97,8 +124,8 @@ cd ventoy-sticks
 > `Allow Microsoft 3rd Party UEFI CA`. Ако и това не помогне, Secure Boot се изключва.
 
 > [!NOTE]
-> Редовете с `(BIOS)` в менюто, KolibriOS и FreeDOS, тръгват само в Legacy BIOS
-> (CSM). На компютър само с UEFI се виждат, но не тръгват.
+> Флашките са за компютри с UEFI, каквито са почти всички от последните десетина години.
+> На по-стар компютър само с Legacy BIOS флашката може и да не тръгне.
 
 ## Сваляне и обновяване
 
@@ -124,7 +151,7 @@ cd ventoy-sticks
 | JetBrains Mono, шрифтът на менюто и текста във фоновете | SIL OFL 1.1, копие до шрифта |
 | Space Grotesk, заглавията във фоновете | SIL OFL 1.1 |
 | Simple Icons, иконките на дистрибуциите | CC0 1.0; марките са на съответните проекти |
-| Tabler Icons, иконките на Memtest86+ и FreeDOS | MIT |
+| Tabler Icons, иконката на Memtest86+ | MIT |
 | Material Design Icons, иконките във фона на exotic | Apache 2.0 |
 | Логото на netboot.xyz, прецветено | от `netbootxyz/netboot.xyz-docs`, лиценз не е посочен |
-| Логата на SystemRescue и KolibriOS | марки на съответните проекти |
+| Логото на SystemRescue | марка на проекта |
