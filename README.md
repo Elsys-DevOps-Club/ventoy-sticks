@@ -167,10 +167,5 @@ UEFI, може и да не я стартира изобщо.
 (`theme.txt`). Единственото запазено е логото на DevOps клуба, затова във вашия вариант
 сложете свое.
 
-Чуждите материали остават под своите лицензи: шрифтът
-[JetBrains Mono](https://www.jetbrains.com/lp/mono/), иконките от
-[Simple Icons](https://simpleicons.org), [Tabler Icons](https://tabler.io/icons) и
-[Material Design Icons](https://pictogrammers.com/library/mdi/) и логата на netboot.xyz и
-SystemRescue. Иконките и логата са прецветени, а марките са на съответните проекти. Кой файл
-под какъв лиценз е, пише в [`REUSE.toml`](REUSE.toml) по стандарта
-[REUSE](https://reuse.software), а самите текстове са в [`LICENSES`](LICENSES).
+Шрифтът, иконките и логата на дистрибуциите са чужди и остават под своите лицензи, описани в
+[`REUSE.toml`](REUSE.toml).
