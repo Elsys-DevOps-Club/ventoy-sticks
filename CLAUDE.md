@@ -9,7 +9,8 @@ The owner rewrote parts of it by hand; the slang ("larper", "Windons PE") is del
 not smooth it out. Commit subjects, identifiers and code comments are English.
 
 The remote is `Elsys-DevOps-Club/ventoy-sticks`, public. Do not change its visibility or
-description; the owner does that. The README opens with what the description promises.
+description; the owner does that. The README opens straight with
+what Ventoy is, no tagline.
 
 ## Layout
 

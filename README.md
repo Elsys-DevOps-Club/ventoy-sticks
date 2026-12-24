@@ -3,8 +3,6 @@
 [![Ventoy](https://img.shields.io/badge/Ventoy-1.1.19-0E4F90)](https://github.com/ventoy/Ventoy/releases/tag/v1.1.19)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-Начало с Linux: флашка с няколко дистрибуции, която се прави с една команда.
-
 [Ventoy](https://www.ventoy.net) събира няколко операционни системи на една флашка и при
 стартиране на компютъра показва меню, от което се избира коя да тръгне. Всяка система е
 един файл (`.iso`), така че различни дистрибуции, тоест разновидности на Linux, могат да се пробват
