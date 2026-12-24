@@ -20,7 +20,8 @@ description; the owner does that. The README opens with what the description pro
   a disk only copies.
 - Install goes through Ventoy's own tools: `Ventoy2Disk.sh -i -g` (needs `parted`, asks
   twice, refuses a disk that already has Ventoy) and
-  `Ventoy2Disk.exe VTOYCLI /I /Drive:E: /GPT` (no prompt of its own, so `stick.bat` asks for `YES`; result in `cli_done.txt`, `0` is success, and
+  `Ventoy2Disk.exe VTOYCLI /I /Drive:E: /GPT` (no prompt of its own, so `stick.bat` asks
+  for `YES`; result in `cli_done.txt`, `0` is success, and
   `log.txt` next to the exe). Both scripts refuse the disk the system runs from; never
   pass `-I`/`/NoUSBCheck` or anything that skips Ventoy's checks.
 - Ventoy goes on with GPT and Secure Boot support. The sticks target UEFI, and per Ventoy's
@@ -72,10 +73,11 @@ description; the owner does that. The README opens with what the description pro
   `select_w.png` (34px, the bar at x 4-7); server keeps its rack-unit `item_`/`select_`
   `w`/`c`/`e` slices. Old slices left on a stick are picked up, so the scripts replace the
   theme directory on copy.
-- In the README every stick is an h3, `` `<stick>`: <what it is about> ``, followed by short
-  flowing prose: what is on
-  it, with a link to each distribution, and what it needs. The stick size is part of a
-  sentence, never a table or a spec line.
+- In the README every stick is an h3, `` `<stick>`: <what it is about> ``, followed by
+  `screenshots/<stick>.png` and short flowing prose: what is on it, with a link to each
+  distribution, and what it needs. The stick size is part of a sentence, never a table or
+  a spec line. The images are 4K exports of the owner's claude.ai design, not captures of
+  a running Ventoy; they are not copied to the stick.
 - The README names the Ventoy version only in the badge; both `ventoy-*.meta4` pin the
   same version. Linux and Windows have separate README sections, one command each,
   with placeholders (`<флашка>`, `<устройство>`, `<буква>`) instead of
@@ -92,6 +94,7 @@ description; the owner does that. The README opens with what the description pro
 3. `./stick.sh <stick>` downloads and verifies it; `./stick.sh --dry-run` checks every URL.
 4. Update `image_list` and `menu_alias` in `sticks/<s>.json` (path and version).
 5. Update the stick sizes in the README prose if they cross a stick size (4/8/16 GB).
+6. The images in `screenshots/` show the versions: ask the owner for a new export.
 
 A new Ventoy version means both `ventoy-*.meta4` and the badge.
 
