@@ -4,8 +4,9 @@ Ventoy sticks of the TUES DevOps club: `desktop`, `server`, `rescue`, `exotic`.
 The repo is the source of truth for a stick: config, theme, and pinned downloads. It is for
 anyone who wants to try several Linux distributions from one stick and get to know Ventoy;
 the README is a user guide only, technical detail lives here.
-Prose in the README is Bulgarian and impersonal: headings like "Как се прави флашка", never
-addressing the reader with "ти". Commit subjects, identifiers and code comments are English.
+Prose in the README is Bulgarian and addresses the reader with a polite "вие", never "ти".
+The owner rewrote parts of it by hand; the slang ("larper", "Windons PE") is deliberate, do
+not smooth it out. Commit subjects, identifiers and code comments are English.
 
 The remote is `Elsys-DevOps-Club/ventoy-sticks`, public. Do not change its visibility or
 description; the owner does that. The README opens with what the description promises.
@@ -80,8 +81,12 @@ description; the owner does that. The README opens with what the description pro
   a running Ventoy; they are not copied to the stick.
 - The README names the Ventoy version only in the badge; both `ventoy-*.meta4` pin the
   same version. Linux and Windows have separate README sections, one command each,
-  with placeholders (`<флашка>`, `<устройство>`, `<буква>`) instead of
-  guessed values, and GitHub callouts for destructive or easy-to-miss steps.
+  with placeholders (`<флашка>`, `<устройство>`, `<буква>`) instead of guessed values.
+- The README follows the reader's path and is written for someone new to Linux: numbered
+  steps (choose, prepare, make, boot), then troubleshooting, updating, license. A warning
+  comes before the command it is about, every step says how success looks, and terms are
+  explained or left out. Only two callouts: erasing the stick and the Secure Boot screen.
+  The numbered headings are linked by anchor, so renaming one means fixing its links.
 - `stick.sh` is POSIX sh and LF; `stick.bat` is CRLF (`.gitattributes`). Keep them thin:
   download behaviour belongs in `aria2.conf`, not in the scripts.
 - Badges: Ventoy in `#0E4F90` (from its logo), License MIT in shields' `yellow`.
